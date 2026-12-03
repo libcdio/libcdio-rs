@@ -110,7 +110,7 @@ mod tests {
         assert_eq!(xa.user_id, 1000);
 
         let expected_attr =
-            XaFileAttributes::GroupRead & XaFileAttributes::GroupExecute & XaFileAttributes::Mode2;
+            XaFileAttributes::GroupRead | XaFileAttributes::GroupExecute | XaFileAttributes::Mode2;
         assert!(xa.file_attr.contains(expected_attr));
     }
 }
