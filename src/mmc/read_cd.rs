@@ -18,7 +18,7 @@
 //! Routines based on `READ CD`.
 // See MMC-6 2g, 6.19 READ CD Command
 
-use docsplay::Display;
+use displaydoc::Display;
 use thiserror::Error;
 
 use crate::{

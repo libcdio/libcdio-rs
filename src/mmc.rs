@@ -48,7 +48,7 @@ mod set_cd_speed;
 mod start_stop_unit;
 mod test_unit_ready;
 
-use docsplay::Display;
+use displaydoc::Display;
 use num_enum::FromPrimitive;
 use thiserror::Error;
 
@@ -320,12 +320,17 @@ enum MmcDirection {
 
 /// error performing MMC command
 #[non_exhaustive]
-#[derive(Debug, Display, Error)]
+#[derive(Debug, Error)]
 pub enum MmcError {
-    /// terminated with `CHECK CONDITION`, sense_key: {0.sense_key:?}, asc: 0x{0.asc:x}, ascq: 0x{0.ascq:x}
+    #[error(
+        "terminated with `CHECK CONDITION`, sense_key: {:?}, asc: 0x{:x}, ascq: 0x{:x}",
+        .0.sense_key,
+        .0.asc,
+        .0.ascq
+    )]
     CheckCondition(MmcSenseData),
 
-    /// operating system error
+    #[error("operating system error")]
     Os(OsError),
 }
 
